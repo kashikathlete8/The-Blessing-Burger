@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#7d1827">
+<meta name="description" content="Explore The Blessings Burger menu: smash burgers, momos, fries, rolls and more."><title>The Blessings Burger | Smash • Sip • Savour</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><a class="wordmark" href="#top" aria-label="The Blessings Burger home"><span class="wordmark-top">THE</span><strong>BLESSINGS</strong><span class="wordmark-bottom">BURGER</span></a><nav aria-label="Main navigation"><a href="#featured">Discover</a><a href="#menu">Full menu</a></nav><div class="header-actions"><a class="quick-menu" aria-label="Jump to full menu" href="#menu">Menu</a><button type="button" class="nav-cta order-button" id="open-cart" aria-label="Open your order"><span>Order</span><span class="cart-count" id="cart-count">0</span></button></div></header>
+<main id="top">
+<section class="orbit-section" id="featured" aria-label="Scroll through all menu dishes">
+<div class="orbit-sticky">
+<div class="hero-inner">
+<div class="hero-copy">
+<div class="hero-info"><div class="hero-eyebrow"><span class="eyebrow-dash"></span> Smash · Sip · Savour</div>
+<div class="hero-left" id="dish-copy" aria-live="polite" aria-atomic="true">
+<p class="type-label" id="dish-category">CHICKEN SMASH BURGERS</p><h1 id="dish-name">Blessing Classic Burger</h1><div class="hero-price" id="dish-price">₹159</div><div id="dish-variants" class="dish-variants"></div></div></div>
+<div class="hero-actions"><button type="button" class="primary-btn add-featured" id="add-featured">Add to order</button>
+<label class="jump-label"><span>Jump to category</span><select id="category-jump" aria-label="Jump to dish category"></select></label></div>
+<div class="hero-controls" aria-label="Browse all dishes"><button type="button" class="circle-btn" id="prev" aria-label="Previous dish">‹</button><div class="scrub-wrap"><input id="dish-scrub" type="range" min="1" max="56" step="1" value="1" aria-label="Choose dish number"><div class="scrub-caption"><span>Browse all dishes</span><span id="scrub-count">1 / 56</span></div></div><button type="button" class="circle-btn" id="next" aria-label="Next dish">›</button></div></div>
+<div class="orbit-visual" aria-label="Illustrative dish photography" role="group"><div class="orbit-rings"><div class="orbit-ring ring-1"></div><div class="orbit-ring ring-2"></div><div class="orbit-ring ring-3"></div></div><span class="orbit-stamp" aria-hidden="true">FRESH<br><i>•</i><br>MADE TO<br>LOVE</span><div id="plates" class="plates"></div><span class="photo-note">Illustrative dish photography</span></div>
+</div><div class="hero-footer"><span>THE BLESSINGS BURGER</span><span class="scroll-hint"><span class="mouse-icon"></span><span class="desktop-hint">Scroll to discover</span><span class="mobile-hint">Swipe or scroll to discover</span><span class="short-hint">Swipe or tap the arrows to discover</span></span><span id="dish-count">01 / 56</span></div>
+</div></section>
+<section class="menu-section" id="menu"><div class="section-heading"><div><p class="kicker">THE MENU</p><h2>Find your <em>favourite.</em></h2></div><p>Tap a dish to discover it, or add your favourites straight to your order.</p></div>
+<div class="menu-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search dishes" aria-label="Search menu items"></label><span class="menu-count" id="menu-count" aria-live="polite"></span></div><div class="filters" role="group" aria-label="Filter menu by category" id="filters"></div><div class="menu-grid" id="menu-grid"></div><p class="menu-note">Please confirm prices and availability with the restaurant staff.</p></section>
+
+</main><footer><div class="wordmark footer-brand"><span class="wordmark-top">THE</span><strong>BLESSINGS</strong><span class="wordmark-bottom">BURGER</span></div><span>Smash · Sip · Savour</span><a href="#top">Back to top</a></footer>
+<dialog class="variant-dialog" id="variant-dialog" aria-labelledby="variant-heading">
+  <div class="modal-heading"><div><p class="kicker">Choose your option</p><h2 id="variant-heading"></h2></div><button type="button" class="close-modal" id="close-variant" aria-label="Close dish options">×</button></div>
+  <form id="variant-form"><fieldset id="variant-options"><legend class="visually-hidden">Select a variant</legend></fieldset><button class="primary-btn modal-add" id="confirm-variant" type="submit">Add to order</button></form>
+</dialog>
+<dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-heading">
+ <div class="cart-shell">
+  <div class="modal-heading cart-heading"><div><p class="kicker">Dine-in · Upstairs</p><h2 id="cart-heading">Your order <span id="cart-header-count" class="subtle-count">(0)</span></h2></div><button type="button" class="close-modal" id="close-cart" aria-label="Close your order">×</button></div>
+  <form id="order-form" class="order-form">
+    <div class="cart-body">
+      <div class="table-field"><label for="table-number">Table number <span aria-hidden="true">*</span></label><input id="table-number" name="table" type="text" inputmode="text" autocomplete="off" maxlength="20" placeholder="e.g. 5" aria-describedby="table-help" required><p class="cart-help" id="table-help">Enter the number displayed on your table.</p></div>
+      <div id="cart-lines"></div>
+      <div class="order-notes"><label for="order-notes">Special instructions <span>(optional)</span></label><textarea id="order-notes" rows="2" maxlength="180" placeholder="e.g. Less spicy"></textarea></div>
+    </div>
+    <div class="cart-footer"><div class="total-row"><span>Menu total</span><strong id="cart-total">₹0</strong></div><button type="submit" class="primary-btn full-width" id="review-order">Review order</button><p class="cart-help">Your order is confirmed by restaurant staff after they receive it.</p></div>
+  </form>
+  <div class="review-panel" id="order-review" hidden>
+    <div class="cart-body"><p class="review-title">Check your order before sending</p><label for="order-preview" class="visually-hidden">Prepared WhatsApp message</label><textarea id="order-preview" rows="11" readonly></textarea><p id="whatsapp-status" class="cart-help status-note"></p></div>
+    <div class="cart-footer"><button type="button" class="primary-btn full-width" id="whatsapp-send">Open WhatsApp &amp; send</button><button type="button" class="secondary-btn full-width" id="copy-order">Copy order details</button><button type="button" class="text-button" id="edit-order">Edit order</button><button type="button" class="secondary-btn full-width" id="new-order" hidden>Start a new order</button><p class="cart-help" id="review-feedback" role="status"></p></div>
+  </div>
+ </div>
+</dialog>
+<div class="order-toast" id="cart-toast" role="status" aria-live="polite" hidden><span id="toast-message"></span><button id="toast-cart" type="button">View order</button></div>
+
+<script src="config.js" defer></script><script src="app.js" defer></script></body></html>
